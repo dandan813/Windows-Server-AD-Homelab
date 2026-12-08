@@ -31,15 +31,16 @@ flowchart TB
 - 25 employees across 5 departments (Management, HR, Finance, Sales, IT)
 - AD Recycle Bin enabled
 
-![OU structure](screenshots/03-ou-structure.png)
-![Group nesting](screenshots/04-group-nesting.png)
+![OU structure](screenshots/ou-structure.png)
+![Group nesting](screenshots/group-nesting.png)
 
 ### DNS and DHCP
 - AD-integrated forward and reverse lookup zones, with forwarders for internet names
 - DHCP scope `192.168.10.100–200` handing out gateway, DNS server and domain name, with dynamic DNS updates
 
-![DNS zones](screenshots/01-dns-zones.png)
-![DHCP scope](screenshots/02-dhcp-scope.png)
+![DNS zones](screenshots/dns-manager-zone.png)
+![DNS forwarders](screenshots/dns-forwarders.png)
+![DHCP scope](screenshots/dhcp-scope.png)
 
 ### File server (FS01)
 - Separate 40 GB data disk for shared files
@@ -49,7 +50,7 @@ flowchart TB
 - `\\FS01\Public`, plus a private H: home drive for every user on hidden share `\\FS01\Home$`
 - Share permissions kept broad, NTFS does the real access control
 
-![NTFS permissions](screenshots/06-ntfs-permissions.png)
+![NTFS permissions](screenshots/ntfs-permissions.png)
 
 ### Group Policy
 
@@ -64,8 +65,8 @@ flowchart TB
 
 IT staff are deliberately left out of the restrictions by linking those GPOs only to the other department OUs.
 
-![GPO overview](screenshots/07-gpmc-overview.png)
-![Password policy](screenshots/08-password-policy.png)
+![GPO overview](screenshots/gpmc-overview.png)
+![Password policy](screenshots/password-policy.png)
 
 ### Testing on CLIENT01
 I logged in as employees from different departments to prove each rule works:
@@ -78,11 +79,11 @@ I logged in as employees from different departments to prove each rule works:
 | Applied GPOs for a Sales user | Drive Mappings, Block USB, Restrict Control Panel and CMD |
 | LAPS | CLIENT01's local admin password is stored in AD |
 
-![GPO results](screenshots/09-gpresult.png)
-![Only Sales visible](screenshots/10-abe-sales-only.png)
-![Access denied](screenshots/11-access-denied.png)
-![Control Panel blocked](screenshots/12-control-panel-blocked.png)
-![LAPS password](screenshots/13-laps-password.png)
+![GPO results](screenshots/gpresult.png)
+![Only Sales visible](screenshots/abe-sales-only.png)
+![Access denied](screenshots/access-denied.png)
+![Control Panel blocked](screenshots/control-panel-blocked.png)
+![LAPS password](screenshots/laps-passwords.png)
 
 ### PowerShell automation
 
@@ -93,9 +94,18 @@ I logged in as employees from different departments to prove each rule works:
 | [New-Employee.ps1](scripts/New-Employee.ps1) | DOMAIN1 | One-command onboarding: unique username, OU, group, manager, home folder, temporary password, log entry |
 | [Get-ADHealthReport.ps1](scripts/Get-ADHealthReport.ps1) | DOMAIN1 | HTML report: user counts, locked/disabled accounts, DCs, FSMO roles, group sizes, dcdiag |
 
-![Bulk import](screenshots/05-import-users.png)
-![New employee](screenshots/14-new-employee-script.png)
-![Health report](screenshots/16-health-report.png)
+![Bulk import](screenshots/import-users.png)
+![New employee](screenshots/new-employee-script.png)
+![Health report](screenshots/health-report.png)
+
+## Build process
+
+| Step | Screenshot |
+|---|---|
+| VMware NAT network with VMware's DHCP turned off | ![NAT network](screenshots/nat-network.png) |
+| Static IP on the domain controller | ![Static IP](screenshots/ipconfig-static.png) |
+| Domain controller promotion: review options | ![Promote review](screenshots/promote-review.png) |
+| Domain controller promotion: prerequisites passed | ![Prerequisites passed](screenshots/prereq-passed.png) |
 
 ## Problems I ran into
 
