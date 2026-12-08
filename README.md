@@ -120,7 +120,7 @@ I logged in as employees from different departments to prove each rule works:
 | Client didn't get DC01 as its DNS server | VMware's built-in DHCP was competing with the domain DHCP server | Disabled DHCP on VMnet8, renewed the lease |
 | "Not enough physical memory" with 3 VMs on 8 GB RAM | Each VM had 4 GB | Ran the DC at 2 GB, FS01 at 1.5 GB, and the client at 3 GB (4 GB only during Windows 11 setup) |
 | Opening `\\FS01\Departments\Finance` as a Sales user said "check the spelling" instead of "access denied" | Access-based enumeration hides the folder completely | Expected behaviour: the folder is invisible to users without access |
-| Blocking CMD still left PowerShell open to restricted users | The CMD policy only covers cmd.exe | Noted that AppLocker is the proper production control for blocking applications <!-- if you added the "Don't run specified Windows applications" block for powershell.exe, say so here --> |
+| Blocking CMD still left PowerShell open to restricted users | The CMD policy only covers cmd.exe | Noted that AppLocker is the proper production control for blocking applications 
 | PowerShell said my script "is not recognized" | Notepad saved it as `.ps1.txt` | Saved with "All Files" as the type / renamed the file |
 
 ## Skills demonstrated
